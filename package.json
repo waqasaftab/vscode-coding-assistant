@@ -1,0 +1,105 @@
+{
+  "name": "ai-coding-assistant",
+  "displayName": "AI Coding Assistant",
+  "description": "AI-powered coding assistant with Ollama local models, SDLC workflows, and persistent knowledge graph",
+  "version": "0.1.0",
+  "publisher": "ai-coding-assistant",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Machine Learning", "Programming Languages"],
+  "keywords": ["ai", "ollama", "llm", "sdlc", "code-generation", "assistant"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiAssistant.openChat",
+        "title": "AI Assistant: Open Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "aiAssistant.rebuildKnowledgeGraph",
+        "title": "AI Assistant: Rebuild Knowledge Graph",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "aiAssistant.showKnowledgeGraph",
+        "title": "AI Assistant: Show Knowledge Graph Summary"
+      },
+      {
+        "command": "aiAssistant.newProject",
+        "title": "AI Assistant: Start New Project"
+      },
+      {
+        "command": "aiAssistant.exportProject",
+        "title": "AI Assistant: Export Project State"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "aiAssistant.openChat",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a"
+      }
+    ],
+    "configuration": {
+      "title": "AI Coding Assistant",
+      "properties": {
+        "aiAssistant.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama server base URL"
+        },
+        "aiAssistant.defaultModel": {
+          "type": "string",
+          "default": "",
+          "description": "Default Ollama model to use"
+        },
+        "aiAssistant.defaultSDLC": {
+          "type": "string",
+          "default": "agile",
+          "enum": ["agile", "waterfall", "scrum", "kanban", "spiral"],
+          "description": "Default SDLC methodology"
+        },
+        "aiAssistant.autoUpdateKnowledgeGraph": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically update knowledge graph on file changes"
+        },
+        "aiAssistant.knowledgeGraphMaxFiles": {
+          "type": "number",
+          "default": 500,
+          "description": "Maximum number of files to index in knowledge graph"
+        },
+        "aiAssistant.streamResponses": {
+          "type": "boolean",
+          "default": true,
+          "description": "Stream AI responses in real-time"
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "aiAssistant.openChat",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "tsc -p ./",
+    "watch": "webpack --mode development --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "build": "webpack --mode development",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.0",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  }
+}
